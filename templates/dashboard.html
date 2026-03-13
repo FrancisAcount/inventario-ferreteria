@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2> Estadísticas del Inventario</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="card bg-primary text-white">
+<div class="card-body">
+<h5>Total Productos</h5>
+<h2>{{total_productos}}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-success text-white">
+<div class="card-body">
+<h5>Total Categorías</h5>
+<h2>{{total_categorias}}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-warning text-white">
+<div class="card-body">
+<h5>Total Stock</h5>
+<h2>{{total_stock}}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-danger text-white">
+<div class="card-body">
+<h5>Valor Inventario</h5>
+<h2>$ {{valor_inventario}}</h2>
+</div>
+</div>
+</div>
+
+</div>
+
+{% endblock %}
