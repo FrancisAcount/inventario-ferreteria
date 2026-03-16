@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Chatbot del sistema</h2>
+
+<div id="chat" style="border:1px solid gray;height:300px;overflow:auto;padding:10px"></div>
+
+<input type="text" id="mensaje" placeholder="Escribe tu pregunta">
+
+<button onclick="enviar()">Enviar</button>
+
+<script>
+
+async function enviar(){
+
+let mensaje = document.getElementById("mensaje").value
+
+let res = await fetch("/chatbot",{
+method:"POST",
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({mensaje:mensaje})
+})
+
+let data = await res.json()
+
+document.getElementById("chat").innerHTML += "<p><b>Usuario:</b>"+mensaje+"</p>"
+document.getElementById("chat").innerHTML += "<p><b>Bot:</b>"+data.respuesta+"</p>"
+
+}
+
+</script>
+
+{% endblock %}

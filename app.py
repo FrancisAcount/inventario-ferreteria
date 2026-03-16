@@ -2,7 +2,7 @@ from flask import Flask
 from config import Config
 from extensions import db, login_manager, migrate
 from models.user import User
-
+import routes.chatbot
 app = Flask(__name__)
 
 app.config.from_object(Config)
